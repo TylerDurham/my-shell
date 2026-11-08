@@ -11,6 +11,7 @@ packages=(
   mise
   neovim
   nodejs
+  npm
   prettier
   python-black
   python-isort
