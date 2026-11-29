@@ -39,5 +39,16 @@ return {
     if #missing > 0 then
       ts.install(missing)
     end
+
+    -- On the main branch, highlighting isn't automatic: start it for every
+    -- buffer whose language has an installed parser.
+    vim.api.nvim_create_autocmd('FileType', {
+      callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match) or args.match
+        if vim.list_contains(ts.get_installed(), lang) then
+          pcall(vim.treesitter.start, args.buf, lang)
+        end
+      end,
+    })
   end,
 }
