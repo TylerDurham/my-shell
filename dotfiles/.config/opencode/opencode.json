@@ -1,20 +1,49 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "snork/qwen-3-8-fast",
+  "warming": {
+    "prompt": "Do not perform any work. Reply with exactly: OK",
+    "interval": "auto",
+    "duration": "30 minutes"
+  },
   "providers": {
     "snork": {
-      "name": "Ollama (snork)",
+      "name": "snork.co",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.snork.co/v1",
-        "apiKey": "{file:~/.env/AI_API_TOKEN.env}"
+        "apiKey": "{file:~/.env/AI_API_TOKEN.env}",
+        "cache": {
+          "warming": true,
+          "ttl": "8640s"
+        }
       },
       "models": {
-        "qwen-think": {
+        "qwen-3-8-fast": {
+          "modelID": "qwen3.8:27b-q8_0",
+          "name": "Qwen3.8 Fast",
+          "variants": [
+            {
+              "id": "none",
+              "settings": { "reasoningEffort": "none" }
+            }
+          ],
+          "body": {
+            "reasoning_effort": "none"
+          },
+          "limit": { "context": 131072, "output": 8192 },
+          "settings": { "cache": { "warming": true, "ttl": "51840s" } }
+        },
+        "qwen-3-5-think": {
           "modelID": "qwen3.5:latest",
           "name": "Qwen3.5 Thinking",
-          "settings": { "reasoningEffort": "high" }
+          "settings": { 
+            "cache": { "warming": true, "ttl": "5760s" },
+            "reasoningEffort": "high" 
+          },
+          "limit": { "context": 131072, "output": 8192 }
         },
-        "qwen-fast": {
+        "qwen-3-5-fast": {
           "modelID": "qwen3.5:latest",
           "name": "Qwen3.5 Fast",
           "variants": [
@@ -25,9 +54,11 @@
           ],
           "body": {
             "reasoning_effort": "none"
-          }
+          },
+          "limit": { "context": 131072, "output": 8192 },
+          "settings": { "cache": { "warming": true, "ttl": "5760s" } }
         },
-        "qwen-precise": {
+        "qwen-3-5-precise": {
           "modelID": "qwen3.5:latest",
           "name": "Qwen3.5 Precise",
           "variants": [
@@ -39,10 +70,11 @@
           "body": {
             "reasoning_effort": "none",
             "temperature": 0.2
-          }
+          },
+          "limit": { "context": 131072, "output": 8192 },
+          "settings": { "cache": { "warming": true, "ttl": "17280s" } }
         }
       }
     }
   }
 }
-
