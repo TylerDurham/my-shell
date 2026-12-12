@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if ! command -v op 2&> /dev/null; then
+  gum log --level error "Please install 1Password CLI!"
+  exit 1
+fi
+
 mkdir -p "$HOME/.env"
 readonly filename="$HOME/.env/ai.env"
 
 echo "" > "$filename"
 
+echo "$(op read "op://Homelab/ai-services-config/credential")" > "$HOME/.env/AI_API_TOKEN.env"
 echo "export AI_API_TOKEN=$(op read "op://Homelab/ai-services-config/credential")" >> "$filename"
 echo "export AI_LLM_URL=$(op read "op://Homelab/ai-services-config/ai_llm_url")" >> "$filename"
 echo "export AI_SEARCH_URL=$(op read "op://Homelab/ai-services-config/ai_search_url")" >> "$filename"

@@ -1,11 +1,46 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
-    "ollama": {
+    "snork": {
+      "name": "Ollama (snork)",
+      "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.snork.co/v1",
-        "apiKey": "{env:AI_API_TOKEN}"
+        "apiKey": "{file:~/.env/AI_API_TOKEN.env}"
+      },
+      "models": {
+        "qwen-think": {
+          "modelID": "qwen3.5:latest",
+          "name": "Qwen3.5 Thinking",
+          "settings": { "reasoningEffort": "high" }
+        },
+        "qwen-fast": {
+          "modelID": "qwen3.5:latest",
+          "name": "Qwen3.5 Fast",
+          "variants": [
+              {
+                "id": "none",
+                "settings": { "reasoningEffort": "none" }
+              }
+            ],
+          "settings": { "reasoningEffort": "none" }
+        },
+        "qwen-precise": {
+          "modelID": "qwen3.5:latest",
+          "name": "Qwen3.5 Precise",
+          "variants": [
+              {
+                "id": "none",
+                "settings": { "reasoningEffort": "none" }
+              }
+            ],
+          "settings": {
+            "reasoningEffort": "none",
+            "temperature": 0.2
+          }
+        }
       }
     }
   }
 }
+
