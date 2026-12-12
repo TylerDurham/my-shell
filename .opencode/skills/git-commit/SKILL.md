@@ -6,8 +6,10 @@ Wraps a typical workflow into the agent by: analyzing staged or committed change
 
 ```text
 git-commit
-# The agent reads staged changes (or current working directory if not staged), generates a summary message, then runs:
-# git commit -m "<message>"
+# The agent reads staged changes (or current working directory if not staged),
+# analyzes them, generates a commit message, executes:
+#   git commit "<generated-message>"  # or -m for multi-line
+# and reports back the result.
 ```
 
 ### Custom Invocation
@@ -21,6 +23,6 @@ git-commit --branch-check true           # fails if not on main/develop branch
 
 ## Notes
 
-- This skill is intended for personal use within your dotfiles repo.
+- This skill is intended for personal use within your dotfiles repo and compatible repos.
 - It relies on your shell environment having `git` in `$PATH`.
 - The commit is local first; push can be added as a subcommand if desired.
