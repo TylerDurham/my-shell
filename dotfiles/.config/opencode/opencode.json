@@ -18,24 +18,26 @@
           "modelID": "qwen3.5:latest",
           "name": "Qwen3.5 Fast",
           "variants": [
-              {
-                "id": "none",
-                "settings": { "reasoningEffort": "none" }
-              }
-            ],
-          "settings": { "reasoningEffort": "none" }
+            {
+              "id": "none",
+              "settings": { "reasoningEffort": "none" }
+            }
+          ],
+          "body": {
+            "reasoning_effort": "none"
+          }
         },
         "qwen-precise": {
           "modelID": "qwen3.5:latest",
           "name": "Qwen3.5 Precise",
           "variants": [
-              {
-                "id": "none",
-                "settings": { "reasoningEffort": "none" }
-              }
-            ],
-          "settings": {
-            "reasoningEffort": "none",
+            {
+              "id": "none",
+              "settings": { "reasoningEffort": "none" }
+            }
+          ],
+          "body": {
+            "reasoning_effort": "none",
             "temperature": 0.2
           }
         }
