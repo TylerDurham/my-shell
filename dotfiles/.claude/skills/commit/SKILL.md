@@ -1,3 +1,7 @@
+---
+description: Create a Conventional Commit from the currently staged changes
+---
+
 Look at the currently staged git changes and create a commit with a well-formed conventional commit message.
 
 Steps:

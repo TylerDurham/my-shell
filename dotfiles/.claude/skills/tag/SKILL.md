@@ -1,3 +1,8 @@
+---
+description: Create an annotated semantic-version git tag on the current HEAD commit
+argument-hint: "[major|minor|patch] [description]"
+---
+
 Create an annotated git tag on the current HEAD commit using semantic versioning.
 
 Arguments: $ARGUMENTS — expected format: `[major|minor|patch] [description]`
