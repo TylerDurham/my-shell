@@ -12,11 +12,11 @@
 #
 # Requires: curl, jq
 # Assumes Ollama is running locally on the default port (11434).
-# Override with OLLAMA_HOST=http://host:port if needed.
+# Override with AI_LLM_URL or OLLAMA_HOST (AI_LLM_URL wins if both are set).
 
 set -euo pipefail
 
-OLLAMA_HOST="${AI_LLM_URL:-http://localhost:11434}"
+OLLAMA_HOST="${AI_LLM_URL:-${OLLAMA_HOST:-http://localhost:11434}}"
 
 MODEL=""
 SYSTEM_PROMPT=""
@@ -34,6 +34,7 @@ Usage: $(basename "$0") -m MODEL -s SYSTEM_PROMPT [-p USER_PROMPT] [--stream]
   -h, --help       Show this help message
 
 Environment:
+  AI_LLM_URL       Ollama API base URL; takes precedence over OLLAMA_HOST
   OLLAMA_HOST      Ollama API base URL (default: http://localhost:11434)
 EOF
     exit 1

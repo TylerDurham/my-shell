@@ -17,7 +17,6 @@ info() { gum log --level info "$@"; }
 warn() { gum log --level warn "$@"; }
 
 LLM_URL="${AI_LLM_URL:-https://llm.snork.co}"
-API_TOKEN="${AI_API_TOKEN:?Error: AI_API_TOKEN is not set (run gen-ai-env)}"
 
 # --- arguments -----------------------------------------------------------
 usage() {
@@ -49,6 +48,8 @@ while (( $# )); do
   shift
 done
 # -------------------------------------------------------------------------
+
+API_TOKEN="${AI_API_TOKEN:?Error: AI_API_TOKEN is not set (run gen-ai-env)}"
 
 for cmd in curl jq; do
   if ! command -v "$cmd" &>/dev/null; then
