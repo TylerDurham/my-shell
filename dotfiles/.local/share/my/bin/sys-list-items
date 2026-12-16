@@ -14,13 +14,9 @@
 #
 #  Exits ENOENT when nothing matches.
 
-set -uo pipefail
+# set -uo pipefail
 
 # libs
-dependancies=(logger err_codes)
-if ! . "$MY_LIB_DIR/bash/require.sh" ${dependancies[@]}; then
-  echo "FATAL: Could not load dependancies '${dependancies[@]}' from '$MY_LIB_DIR'!" >&2; exit 2
-fi
 
 # Called when script exits
 completed() {

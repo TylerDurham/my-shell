@@ -16,6 +16,7 @@ alias ll='lsd --icon auto -lah'
 alias la='lsd --icon auto -A'
 alias lr='lsd --icon auto -R'
 alias lg='lsd --icon auto -l --group-directories-first'
+alias kssh='kitty +kitten ssh'
 
 # ==========================================================================================
 # CROSS-PLATFORM PACKAGE MANAGEMENT HELPER FUNCTIONS
@@ -56,3 +57,5 @@ pmr() {
     exit 1
   fi
 }
+
+alias dps="docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'"

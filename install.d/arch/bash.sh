@@ -19,6 +19,12 @@ on_install() {
     mv $TARGET $BACKUP
   fi
   echo "source ~/.local/share/my/shell/bash.rc.sh" > $TARGET
+  
+  # Copy the git-commit helper script into dotfiles
+  my_src="/home/dtd/Projects/my-shell/dotfiles/bash/git-commit.sh"
+  if [[ -f "$my_src" ]]; then
+    cp "$my_src" "$HOME/dotfiles/bash/" || warn "Could not copy git-commit.sh to dotfiles/bash/"
+  fi
 }
 
 on_uninstall() {

@@ -17,6 +17,7 @@ prettier
 python
 python-black
 python-isort
+ripgrep
 starship
 stow
 stylua

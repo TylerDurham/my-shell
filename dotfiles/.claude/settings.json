@@ -1,6 +1,7 @@
 {
-  "tui": "fullscreen",
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true
-  }
+  },
+  "tui": "fullscreen",
+  "theme": "dark"
 }

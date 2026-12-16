@@ -10,9 +10,11 @@ packages=(
   lsd
   mise
   neovim
+  npm
   nodejs
   npm
   prettier
+  ripgrep
   python-black
   python-isort
   starship

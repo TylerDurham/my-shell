@@ -12,6 +12,7 @@ packages=(
   neovim
   node
   prettier
+  ripgrep
   black
   isort
   starship
