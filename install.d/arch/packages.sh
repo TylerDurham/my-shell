@@ -10,7 +10,6 @@ packages=(
   lsd
   mise
   neovim
-  npm
   nodejs
   npm
   prettier
