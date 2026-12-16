@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+
+# ai-list-models
+# Lists models available on the OpenAI-compatible LLM endpoint.
+#
+# Usage:
+#   ai-list-models           # print one model id per line
+#   ai-list-models --json    # raw JSON, pretty-printed by jq
+#
+# Environment:
+#   AI_LLM_URL      Base URL of the LLM endpoint (default: https://llm.snork.co)
+#   AI_API_TOKEN    Bearer token for authentication (required)
+
+debug() { [[ "$VERBOSE" == "1" ]] && gum log --level debug "$@" ; }
+error() { gum log --level error "$@"; }
+info() { gum log --level info "$@"; }
+warn() { gum log --level warn "$@"; }
+
+LLM_URL="${AI_LLM_URL:-https://llm.snork.co}"
+API_TOKEN="${AI_API_TOKEN:?Error: AI_API_TOKEN is not set (run gen-ai-env)}"
+
+# --- arguments -----------------------------------------------------------
+usage() {
+  cat <<EOF
+Usage: ${0##*/} [options] [--] [args...]
+
+Options:
+  -h, --help          Show this help message and exit
+  -v, --verbose       Verbose output
+  -j, --json          Output as JSON
+EOF
+}
+
+# Fail unless the option currently being parsed is followed by a value
+need_arg() { (( $# >= 2 )) || { printf 'Error: %s requires an argument\n' "$1" >&2; exit 2; }; }
+
+VERBOSE=0
+JSON=0
+ARGS=()
+
+while (( $# )); do
+  case "$1" in
+    -h|--help)     usage; exit 0 ;;
+    -j|--json)     JSON=1 ;;
+    -v|--verbose)  VERBOSE=1 ;;
+    -*)            printf 'Error: unknown option %s\n' "$1" >&2; usage >&2; exit 2 ;;
+    *)             ARGS+=("$1") ;;
+  esac
+  shift
+done
+# -------------------------------------------------------------------------
+
+for cmd in curl jq; do
+  if ! command -v "$cmd" &>/dev/null; then
+    error "'$cmd' is required but not installed." >&2
+    exit 1
+  fi
+done
+
+if [[ "${JSON}" == "1" ]]; then
+    debug "calling '$LLM_URL/v1/models'..."
+    curl -sS -H "Authorization: Bearer $API_TOKEN" "$LLM_URL/v1/models" \
+      | jq
+else
+    debug "calling '$LLM_URL/v1/models'..."
+    curl -sS -H "Authorization: Bearer $API_TOKEN" "$LLM_URL/v1/models" \
+      | jq -r '.data[] | .id' | sort
+fi
+
