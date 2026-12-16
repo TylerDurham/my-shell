@@ -14,13 +14,18 @@
 #
 #  Exits ENOENT when nothing matches.
 
-# set -uo pipefail
+set -uo pipefail
 
-# libs
+# libs - fall back to the lib dir beside this script when MY_LIB_DIR is unset
+: "${MY_LIB_DIR:=$(cd "$(dirname "${BASH_SOURCE[0]}")/../lib" && pwd)}"
+dependancies=(logger err_codes)
+if ! . "$MY_LIB_DIR/bash/require.sh" "${dependancies[@]}"; then
+  echo "FATAL: Could not load dependancies '${dependancies[*]}' from '$MY_LIB_DIR'!" >&2; exit 2
+fi
 
 # Called when script exits
 completed() {
-  (( LOG_LEVEL >= 8 )) && {
+  (( ${LOG_LEVEL:-4} >= 8 )) && {
     echo "" >&2
     debug_badge "$(basename $0)"
     debug "SEARCH_PATTERN: ${SEARCH_PATTERN}" 2>&1 | indent 2 # >&2
