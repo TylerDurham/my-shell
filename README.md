@@ -47,7 +47,7 @@ This repo is configured for **OpenCode**, Anthropic's local LLM agent. It sets u
 - **Model**: `qwen-3-8-fast` as the default, pointing to a self-hosted Ollama-compatible endpoint at `https://llm.snork.co/v1`. Additional Qwen variants (`qwen-3-5-think`, `qwen-3-5-fast`, `qwen-3-5-precise`) are available for different inference trade-offs.
 - **Warming & caching**: Model outputs are cached with per-model TTLs to reduce latency and cost.
 - **Custom skills**: A personal `git-commit` skill that inspects changed files and creates conventional commits automatically.
-- **CLI-style command specs** under `dotfiles/.claude/commands/`: user-facing task definitions (e.g., `file-header`, `cc`, `gh-issue`) that can be invoked directly from the terminal.
+- **Claude Code skills** under `dotfiles/.claude/skills/<name>/SKILL.md`: user-facing task definitions (e.g., `file-header`, `cc`, `gh-issue`) that can be invoked as `/<name>` in Claude Code.
 
 Configuration lives in:
 - `dotfiles/.config/opencode/opencode.json` (models, tokens, warming)

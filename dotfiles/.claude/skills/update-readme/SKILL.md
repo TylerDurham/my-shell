@@ -21,7 +21,7 @@ Gather before editing:
 
 Then:
 1. Read the existing README (find it with `find . -maxdepth 2 -name "README*" | head -1`).
-2. If a `.claude/commands/` directory exists, list its files to get the current command set.
+2. If a `.claude/skills/` directory exists (at the repo root or under `dotfiles/`), list its `*/SKILL.md` files to get the current skill set.
 3. If a `bin/` or `.local/share/my/bin/` directory exists, list its files to get the current CLI utilities.
 
 ## Steps
@@ -30,7 +30,7 @@ Then:
 
 Cross-reference the README against the actual repo state:
 
-- **Claude Code commands table**: compare listed commands against files in `.claude/commands/`. Add missing entries; remove entries whose files no longer exist; update descriptions that no longer match the file's `description:` frontmatter field.
+- **Claude Code skills table**: compare listed skills against the `<name>/SKILL.md` files in `.claude/skills/`. Add missing entries; remove entries whose files no longer exist; update descriptions that no longer match the file's `description:` frontmatter field.
 - **File/directory tables** (tmux, shell, bin, lib, etc.): compare listed files against what actually exists on disk. Remove entries for deleted files; add entries for new files that belong in the table.
 - **Project layout tree**: update any paths or filenames that have changed.
 - **Other sections**: apply the user's hint (if provided) to identify any other areas needing updates.

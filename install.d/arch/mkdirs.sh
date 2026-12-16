@@ -4,7 +4,7 @@ DIRECTORIES=(
   "$HOME/.local/share/$PREFIX/lib/bash"
   "$HOME/.local/share/$PREFIX/shell/hooks/"{envs,boot}
   "$HOME/.config/$PREFIX"
-  "$HOME/.claude/commands"
+  "$HOME/.claude/skills"
 )
 
 on_init() {
@@ -22,7 +22,7 @@ on_install() {
 on_uninstall() {
   info "uninstalling module '$(basename "${BASH_SOURCE[0]}")'"
   # Only remove directories that are empty, so user files (e.g. custom
-  # Claude commands or local config) are never deleted.
+  # Claude skills or local config) are never deleted.
   for dir in "${DIRECTORIES[@]}"; do
     [[ -d "$dir" ]] || continue
     if rmdir "$dir" 2>/dev/null; then
