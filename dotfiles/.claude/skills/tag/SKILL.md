@@ -1,5 +1,6 @@
 ---
 description: Create an annotated semantic-version git tag on the current HEAD commit
+disable-model-invocation: true
 argument-hint: "[major|minor|patch] [description]"
 ---
 
