@@ -1,26 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "splash/qwen-3-8",
+  "model": "snork/qwen-3-8",
   "warming": {
     "prompt": "Do not perform any work. Reply with exactly: OK",
     "interval": "auto",
     "duration": "30 minutes"
   },
   "providers": {
-    "splash": {
-      "name": "splash.snork.co",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://127.0.0.1:8000/v1"
-      },
-      "models": {
-        "qwen-3-8": {
-          "modelID": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M",
-          "name": "Qwen3.8 27B (Q4_K_M)",
-          "limit": { "context": 131072, "output": 8192 }
-        }
-      }
-    },
     "snork": {
       "name": "ollama.snork.co",
       "package": "@opencode/ai/providers/openai-compatible",
@@ -33,60 +19,39 @@
         }
       },
       "models": {
-        "qwen-3-8-fast": {
+        "qwen-3-8": {
           "modelID": "qwen3.8:27b-q8_0",
-          "name": "Qwen3.8 Fast",
+          "name": "Qwen3.8",
+          "body": { "reasoning_effort": "none" },
           "variants": [
-            {
-              "id": "none",
-              "settings": { "reasoningEffort": "none" }
-            }
+            { "id": "think", "body": { "reasoning_effort": "high" } }
           ],
-          "body": {
-            "reasoning_effort": "none"
-          },
           "limit": { "context": 131072, "output": 8192 },
           "settings": { "cache": { "warming": true, "ttl": "51840s" } }
         },
-        "qwen-3-5-think": {
+        "qwen-3-5": {
           "modelID": "qwen3.5:latest",
-          "name": "Qwen3.5 Thinking",
-          "settings": { 
-            "cache": { "warming": true, "ttl": "5760s" },
-            "reasoningEffort": "high" 
-          },
-          "limit": { "context": 131072, "output": 8192 }
-        },
-        "qwen-3-5-fast": {
-          "modelID": "qwen3.5:latest",
-          "name": "Qwen3.5 Fast",
+          "name": "Qwen3.5",
+          "body": { "reasoning_effort": "none" },
           "variants": [
+            { "id": "think", "body": { "reasoning_effort": "high" } },
             {
-              "id": "none",
-              "settings": { "reasoningEffort": "none" }
+              "id": "precise",
+              "body": { "temperature": 0.2 },
+              "settings": { "cache": { "ttl": "17280s" } }
             }
           ],
-          "body": {
-            "reasoning_effort": "none"
-          },
           "limit": { "context": 131072, "output": 8192 },
           "settings": { "cache": { "warming": true, "ttl": "5760s" } }
         },
-        "qwen-3-5-precise": {
-          "modelID": "qwen3.5:latest",
-          "name": "Qwen3.5 Precise",
+        "qwen-3-coder": {
+          "modelID": "qwen3-coder-next:q8_0",
+          "name": "Qwen3 Coder Next",
           "variants": [
-            {
-              "id": "none",
-              "settings": { "reasoningEffort": "none" }
-            }
+            { "id": "precise", "body": { "temperature": 0.2 } }
           ],
-          "body": {
-            "reasoning_effort": "none",
-            "temperature": 0.2
-          },
-          "limit": { "context": 131072, "output": 8192 },
-          "settings": { "cache": { "warming": true, "ttl": "17280s" } }
+          "limit": { "context": 131072, "output": 16384 },
+          "settings": { "cache": { "warming": false } }
         }
       }
     }

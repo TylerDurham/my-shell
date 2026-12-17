@@ -44,7 +44,7 @@ cd ~/Projects/my-shell
 
 This repo is configured for [OpenCode](https://opencode.ai), an open-source AI coding agent. It sets up:
 
-- **Model**: `qwen-3-8-fast` as the default, pointing to a self-hosted Ollama-compatible endpoint at `https://llm.snork.co/v1`. Additional Qwen variants (`qwen-3-5-think`, `qwen-3-5-fast`, `qwen-3-5-precise`) are available for different inference trade-offs.
+- **Model**: `qwen-3-8` as the default, pointing to a self-hosted Ollama-compatible endpoint at `https://llm.snork.co/v1`. `qwen-3-5` and `qwen-3-coder` are also available. Variants are selected with `#`: `#think` (`qwen-3-8`, `qwen-3-5`) turns reasoning on, and `#precise` (`qwen-3-5`, `qwen-3-coder`) lowers the temperature.
 - **Warming & caching**: Model outputs are cached with per-model TTLs to reduce latency and cost.
 - **Custom skills**: A personal `git-commit` skill that creates conventional commits from staged changes.
 - **Claude Code skills** under `dotfiles/.claude/skills/<name>/SKILL.md`: user-facing task definitions (e.g., `file-header`, `cc`, `gh-issue`) that can be invoked as `/<name>` in Claude Code.
