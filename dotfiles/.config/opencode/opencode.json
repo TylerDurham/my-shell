@@ -1,14 +1,28 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "snork/qwen-3-8-fast",
+  "model": "splash/qwen-3-8",
   "warming": {
     "prompt": "Do not perform any work. Reply with exactly: OK",
     "interval": "auto",
     "duration": "30 minutes"
   },
   "providers": {
+    "splash": {
+      "name": "splash.snork.co",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8000/v1"
+      },
+      "models": {
+        "qwen-3-8": {
+          "modelID": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M",
+          "name": "Qwen3.8 27B (Q4_K_M)",
+          "limit": { "context": 131072, "output": 8192 }
+        }
+      }
+    },
     "snork": {
-      "name": "snork.co",
+      "name": "ollama.snork.co",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.snork.co/v1",
