@@ -4,7 +4,6 @@ description: Create a Conventional Commit from the currently staged git changes.
 ---
 Look at the currently staged git changes and create a commit with a well-formed conventional commit message.
 
-
 # Guidlines
 
 Do **not** add files that are not staged.
