@@ -5,7 +5,9 @@ return {
       'nvim-tree/nvim-web-devicons', -- OPTIONAL: for file icons
     },
     init = function() vim.g.barbar_auto_setup = false end,
-    version = '^1.0.0', -- optional: only update when a new 1.x version is released
+    -- Track master: v1.9.1 (latest tag) breaks on Neovim 0.13, which removed
+    -- BufModifiedSet. Fixed upstream in a4bef5b (#668); re-pin once it's tagged.
+    version = false,
     config = function(_, opts)
       require("barbar").setup(opts)
 
