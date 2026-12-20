@@ -2,25 +2,42 @@
 name: git-commit
 description: Create a Conventional Commit from the currently staged git changes. Use when the user asks to commit, or to write a commit message for their changes.
 ---
+Look at the currently staged git changes and create a commit with a well-formed conventional commit message.
 
-# git-commit
+# Guidlines
 
-Commit the staged changes using plain `git` commands.
+Do **not** add files that are not staged.
+Do **not** add a `Co-Authored-By` trailer unless the user asks.
+Do **not** ask for confirmation — just commit.
+After committing, show the one-line result from `git log --oneline -1`.
 
-## Steps
+# Steps
 
-1. Run `git status --short` and `git diff --staged` to see what is staged.
-2. If nothing is staged, say so and stop. Do not stage files unless the user asks.
-3. Choose a type: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `revert`. Add a scope when one area is clearly affected.
-4. Write an imperative subject line of at most 72 characters. Add a body only when the reason for the change is not obvious. Mark breaking changes with `!` and a `BREAKING CHANGE:` footer.
-5. Commit with the message on stdin, so no editor opens:
+1. Run `git diff --staged` to see all staged changes.
+2. Run `git status` to see which files are staged.
+3. Analyze the changes and determine:
+   - **type**: one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
+   - **scope** (optional): the area of the codebase affected (e.g. a module, component, or config file name)
+   - **description**: a concise imperative-mood summary (≤72 chars total for the subject line)
+   - **breaking change**: if any, add `!` after the type/scope and a `BREAKING CHANGE:` footer
+4. If there are no staged changes, tell the user and stop.
+5. Commit using the conventional commit format:
 
-   ```bash
-   git commit -F - <<'MSG'
-   <type>(<scope>): <description>
-   MSG
-   ```
+```
+<type>(<scope>): <description>
 
-6. Show the result of `git log --oneline -1`.
+[optional body — only if the why or context is non-obvious]
 
-Do not push unless the user asks.
+[optional footers, e.g. BREAKING CHANGE: ...]
+```
+
+Pass the commit message via a heredoc so formatting is preserved:
+
+```bash
+git commit -m "$(cat <<'EOF'
+<type>(<scope>): <description>
+EOF
+)"
+```
+
+
