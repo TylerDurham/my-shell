@@ -54,7 +54,25 @@ Configuration lives in:
 - `dotfiles/.config/opencode/cli.json` (UI theme/animation)
 - `dotfiles/.claude/settings.json` (session overrides like fullscreen dark theme)
 
-To use local inference, place your API token in `~/.env/AI_API_TOKEN.env` and adjust the `baseURL` in `opencode.json`. If you prefer a different model provider, edit the `snork` section to point elsewhere.
+### AI Secrets (`gen-ai-env`)
+
+API tokens for the self-hosted LLM endpoints are pulled from [1Password](https://1password.com/) by the `gen-ai-env` script (`dotfiles/.local/share/my/bin/gen-ai-env`). Run it once after a fresh install:
+
+```bash
+op signin          # if not already authenticated
+gen-ai-env
+```
+
+It writes `~/.env/ai.env` (chmod `600`), sources it in the current shell, validates both tokens by hitting each endpoint's `/v1/models`, and appends `source ~/.env/ai.env` to `~/.zshrc` so it loads on every new shell.
+
+| Environment Variable | 1Password Path |
+|---|---|
+| `AI_OLLAMA_TOKEN` | `op://Homelab/ollama-client-config/credential` |
+| `AI_OLLAMA_URL` | `op://Homelab/ollama-client-config/url` |
+| `AI_MLX_TOKEN` | `op://Homelab/mlx-client-config/credential` |
+| `AI_MLX_URL` | `op://Homelab/mlx-client-config/url` |
+
+To regenerate (e.g., after rotating a token in 1Password), just run `gen-ai-env` again — the file is overwritten in place.
 
 ### Arch/CachyOS
 
