@@ -7,24 +7,42 @@ if ! command -v op 2&> /dev/null; then
   exit 1
 fi
 
+validate_token() {
+  token="$1"
+  url="$2"
+
+  gum log --level debug "Calling '$url' to check retrieved token..."
+
+  if ! model_count=$(curl -fsS -H "Authorization: Bearer $token" "$url" | jq '.data | length'); then
+      gum log --level error "Failed to fetch models from '$url'."
+      exit 1
+  fi
+
+  gum log --level info "$model_count model(s) returned from '$url'."
+}
+
 mkdir -p "$HOME/.env"
 readonly filename="$HOME/.env/ai.env"
 
-echo "" > "$filename"
-
-echo "$(op read "op://Homelab/ai-services-config/credential")" > "$HOME/.env/AI_API_TOKEN.env"
-echo "export AI_API_TOKEN=$(op read "op://Homelab/ai-services-config/credential")" >> "$filename"
-echo "export AI_LLM_URL=$(op read "op://Homelab/ai-services-config/ai_llm_url")" >> "$filename"
-echo "export AI_SEARCH_URL=$(op read "op://Homelab/ai-services-config/ai_search_url")" >> "$filename"
-echo "export AI_SEARCH_MCP_URL=$(op read "op://Homelab/ai-services-config/ai_search_mcp_url")" >> "$filename"
+echo "# Generated file by running '$0'" > "$filename"
+echo "export AI_OLLAMA_TOKEN=$(op read "op://Homelab/ollama-client-config/credential")" >> "$filename"
+echo "export AI_OLLAMA_URL=$(op read "op://Homelab/ollama-client-config/url")" >> "$filename"
+echo "export AI_SEARCH_URL=https://search.snork.co" >> "$filename"
+echo "export AI_SEARCH_MCP_URL=https://search-mcp.snork.co" >> "$filename"
+echo "export AI_MLX_TOKEN=$(op read "op://Homelab/mlx-client-config/credential")" >> "$filename"
+echo "export AI_MLX_URL=$(op read "op://Homelab/mlx-client-config/url")" >> "$filename"
 
 source "$filename"
 
-curl -H "Authorization: Bearer $AI_API_TOKEN" "$AI_LLM_URL/api/tags" | jq
+validate_token "$AI_OLLAMA_TOKEN" "$AI_OLLAMA_URL/v1/models"
+validate_token "$AI_MLX_TOKEN" "$AI_MLX_URL/v1/models"
 
 # Add to .zshrc if not already present
 readonly zshrc="$HOME/.zshrc"
 readonly source_line="source $filename"
 grep -qxF "$source_line" "$zshrc" 2>/dev/null || echo "$source_line" >> "$zshrc"
+
+gum log --level debug "Setting 0600 permissions on '$filename'..."
+chmod 600 "$filename"
 
 

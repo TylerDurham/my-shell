@@ -10,24 +10,15 @@
     "local-mlx": {
       "name": "mlx.snork.co",
       "package": "@opencode/ai/providers/openai-compatible",
+      "env": ["AI_MLX_TOKEN"],
       "settings": {
         "baseURL": "https://mlx.snork.co/v1",
-        "apiKey": "{file:~/.env/mlx.snork.co}",
         "cache": {
           "warming": true,
           "ttl": "8640s"
         }
       },
       "models": {
-        "qwen-3-8-4bit": {
-          "modelID": "Qwen3.8-27B-4bit",
-          "name": "Qwen3.8 27B 4-bit (MLX)",
-          "body": { "reasoning_effort": "none" },
-          "variants": [
-            { "id": "think", "body": { "reasoning_effort": "high" } }
-          ],
-          "limit": { "context": 262144, "output": 8192 }
-        },
         "qwen-3-8-q4km": {
           "modelID": "Qwen3.8-27B-UD-Q4_K_M",
           "name": "Qwen3.8 27B UD-Q4_K_M (MLX)",
@@ -60,9 +51,9 @@
     "local-ollama": {
       "name": "ollama.snork.co",
       "package": "@opencode/ai/providers/openai-compatible",
+      "env": ["AI_OLLAMA_TOKEN"],
       "settings": {
-        "baseURL": "https://llm.snork.co/v1",
-        "apiKey": "{file:~/.env/ollama.snork.co}",
+        "baseURL": "https://ollama.snork.co/v1",
         "cache": {
           "warming": true,
           "ttl": "8640s"
@@ -70,7 +61,7 @@
       },
       "models": {
         "qwen-3-8": {
-          "modelID": "qwen3.8:27b-q8_0",
+          "modelID": "qwen3.8:latest",
           "name": "Qwen3.8",
           "body": { "reasoning_effort": "none" },
           "variants": [
@@ -93,15 +84,6 @@
           ],
           "limit": { "context": 131072, "output": 8192 },
           "settings": { "cache": { "warming": true, "ttl": "5760s" } }
-        },
-        "qwen-3-coder": {
-          "modelID": "qwen3-coder-next:q8_0",
-          "name": "Qwen3 Coder Next",
-          "variants": [
-            { "id": "precise", "body": { "temperature": 0.2 } }
-          ],
-          "limit": { "context": 131072, "output": 16384 },
-          "settings": { "cache": { "warming": false } }
         }
       }
     }
