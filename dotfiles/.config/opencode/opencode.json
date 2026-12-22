@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "local-mlx/qwen-3-8-q4km",
+  "model": "local-mlx/qwen-4",
   "warming": {
     "prompt": "Do not perform any work. Reply with exactly: OK",
     "interval": "auto",
