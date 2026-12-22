@@ -18,10 +18,10 @@ Interactively list and rip Blu-ray or 4K UHD discs using MakeMKV's CLI.
 
 ```
 app_PreferredLanguage = "eng"
-app_DefaultSelectionString = "-sel:all,+sel:(favlang|nolang|single),-sel:(havemulti|havecore),-sel:mvcvideo,+sel:subtitle&(eng),=100:all,-10:favlang"
+app_DefaultSelectionString = "-sel:all,+sel:(favlang|nolang|single),-sel:mvcvideo,=100:all,-10:favlang"
 ```
 
-This keeps the video, English audio tracks (dropping the duplicate DTS core of DTS-HD tracks) and **all English subtitle tracks**, including forced-only ones. It drops foreign-language audio and subtitles.
+This keeps the video, all English audio tracks (lossless DTS-HD MA, its DTS core, and stereo) and **all English subtitle tracks**, including forced-only ones. It drops foreign-language audio and subtitles.
 
 ## Step 1 — Determine disc number
 
