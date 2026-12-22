@@ -28,6 +28,15 @@
           ],
           "limit": { "context": 262144, "output": 8192 }
         },
+        "qwen-4": {
+          "modelID": "Qwen4-35B-A3B-MLX-4bit",
+          "name": "Qwen4-35B-A3B-MLX-4bit",
+          "body": { "reasoning_effort": "none" },
+          "variants": [
+            { "id": "think", "body": { "reasoning_effort": "high" } }
+          ],
+          "limit": { "context": 262144, "output": 8192 }
+        },
         "deepseek-4-1-flash": {
           "modelID": "DeepSeek-V4.1-Flash-1214-oQ2e-mtp",
           "name": "DeepSeek V4.1 Flash oQ2e (MLX)",
@@ -89,3 +98,4 @@
     }
   }
 }
+
