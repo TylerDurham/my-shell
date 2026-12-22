@@ -37,7 +37,7 @@ fi
 export EDITOR=nvim
 
 # NOTE: Homelab APIs
-export OLLAMA_HOST="https://ollama.snork.co"
+export OLLAMA_HOST="127.0.0.1:11434"
 
 # 1Password socket exits - configure ssh-agent
 if [[ -S ~/.1password/agent.sock ]]; then
