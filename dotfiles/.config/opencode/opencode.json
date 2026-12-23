@@ -29,8 +29,8 @@
           "limit": { "context": 262144, "output": 8192 }
         },
         "qwen-4": {
-          "modelID": "Qwen4-35B-A3B-MLX-4bit",
-          "name": "Qwen4-35B-A3B-MLX-4bit",
+          "modelID": "Qwen4-35B-A3B-oQ4e-mtp",
+          "name": "Qwen4-35B-A3B-oQ4e-mtp",
           "body": { "reasoning_effort": "none" },
           "variants": [
             { "id": "think", "body": { "reasoning_effort": "high" } }
