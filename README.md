@@ -44,14 +44,20 @@ cd ~/Projects/my-shell
 
 This repo is configured for [OpenCode](https://opencode.ai), an open-source AI coding agent. It sets up:
 
-- **Model**: `qwen-3-8` as the default, pointing to a self-hosted Ollama-compatible endpoint at `https://llm.snork.co/v1`. `qwen-3-5` and `qwen-3-coder` are also available. Variants are selected with `#`: `#think` (`qwen-3-8`, `qwen-3-5`) turns reasoning on, and `#precise` (`qwen-3-5`, `qwen-3-coder`) lowers the temperature.
+- **Model**: `local-mlx/qwen-4` as the default, pointing to a self-hosted MLX endpoint at `https://mlx.snork.co/v1`. Also available: `qwen-3-8-q4km`, `deepseek-4-1-flash`, `glm-5-3-flash` (MLX), and `qwen-3-8`, `qwen-3-5` (Ollama). Variants are selected with `#`: `#think` turns reasoning on, and `#precise` lowers the temperature.
 - **Warming & caching**: Model outputs are cached with per-model TTLs to reduce latency and cost.
-- **Custom skills**: A personal `git-commit` skill that creates conventional commits from staged changes.
-- **Claude Code skills** under `dotfiles/.claude/skills/<name>/SKILL.md`: user-facing task definitions (e.g., `file-header`, `cc`, `gh-issue`) that can be invoked as `/<name>` in Claude Code.
+- **Skills** under `dotfiles/.config/opencode/skills/`:
+  - `git-branch` — create a new branch with conventional naming (`<type>(<scope>)/<description>`)
+  - `git-commit` — create a conventional commit from staged changes
+  - `git-tag` — bump the semantic version and tag a release (`major`, `minor`, or `patch`)
+  - `gh-pr-open` — open a GitHub pull request using the `gh` CLI
+  - `gh-pr-merge` — approve and merge an existing PR (squash/rebase/merge)
+- **Agent**: `github-workflow` — a subagent that orchestrates the full GitHub lifecycle (branch → commit → push → PR → merge → tag) and shows repo status with suggested next steps.
 
 Configuration lives in:
-- `dotfiles/.config/opencode/opencode.json` (models, tokens, warming)
+- `dotfiles/.config/opencode/opencode.json` (models, providers, warming)
 - `dotfiles/.config/opencode/cli.json` (UI theme/animation)
+- `dotfiles/.config/opencode/agents/github-workflow.md` (GitHub workflow agent)
 - `dotfiles/.claude/settings.json` (session overrides like fullscreen dark theme)
 
 ### AI Secrets (`gen-ai-env`)
