@@ -12,8 +12,8 @@ Open a new GitHub pull request using the `gh` CLI.
    - Run `git branch --show-current` to get the current branch. If on `main` or `master`, warn the user and confirm they want to proceed (PRs should not come from the default branch).
 
 2. **Check that the branch is pushed:**
-   - Run `git log --oneline @{u}..HEAD` to check for unpushed commits. If there are any, tell the user and stop.
-   - Run `git rev-parse --abbrev-ref @{u} 2>/dev/null` to check if the branch has an upstream. If not, push it with `git push -u origin <branch>`.
+   - Run `git rev-parse --abbrev-ref @{u} 2>/dev/null` to check if the branch has an upstream. If not, offer to push it with `git push -u origin <branch>`.
+   - Run `git log --oneline @{u}..HEAD` to check for unpushed commits. If there are any, offer to push them with `git push`.
 
 3. **Gather context for the PR description:**
    - Run `git log --oneline main..HEAD` (or `master..HEAD` if main doesn't exist) to see the commits in this branch.
