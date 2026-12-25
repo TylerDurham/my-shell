@@ -7,15 +7,17 @@ return {
       local map = vim.keymap.set
       local ts = require("telescope.builtin")
 
-      map({"n", "v"}, "<leader>fw", "<cmd>Telescope live_grep<cr>", { desc = "Telescope: live grep"})
+      map({"n", "v"}, "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Telescope: live grep"})
       map({"n", "v"}, "<leader>ff", function()
-        ts.find_files({ hidden = true })
+        ts.find_files({ hidden = true, file_ignore_patterns = { ".git/" } })
       end,
       { desc = "Telescope: find all files" })
+
       map({"n", "v"}, "<leader>fn", function()
-        ts.find_files({ cwd = "~/.config/nvim", hidden = true })
+        ts.find_files({ cwd = "~/.config/nvim", hidden = true, file_ignore_patterns = { ".git/" } })
       end,
       { desc = "Telescope: find NeoVim config files" })
+
       map({"n", "v"}, "<leader>fa", "<cmd>Telescope find_files<CR>", { desc = "Telescope: find files"})
       map({"n", "v"}, "<leader>fk", "<cmd>Telescope keymaps<cr>", { desc = "Telescope: find keymaps"})
 
