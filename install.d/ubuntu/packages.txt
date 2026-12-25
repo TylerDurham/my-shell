@@ -1,0 +1,31 @@
+# Ubuntu package list
+# These packages are installed by the packages.sh module
+
+# Core tools
+bubblewrap
+gh
+just
+lazygit
+lsd
+neovim
+ripgrep
+stow
+tree
+tree-sitter
+zoxide
+zsh
+
+# Development tools
+golang
+gopls
+nodejs
+npm
+python3
+python3-black
+python3-isort
+python3-pip
+uv
+
+# Formatters
+prettier
+stylua
