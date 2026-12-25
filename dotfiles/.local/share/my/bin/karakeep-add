@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Karakeep bookmark creator
+# Requires: KARAKEEP_URL (e.g. https://karakeep.example.com) and KARAKEEP_API_KEY
+# Usage: karakeep_add <url> [title] [tags (comma-separated)]
+
+karakeep_add() {
+  local url="$1"
+  local title="${2:-}"
+  local tags="${3:-}"
+
+  if [[ -z "$url" ]]; then
+    echo "Usage: karakeep_add <url> [title] [tags]" >&2
+    return 1
+  fi
+
+  if [[ -z "${KARAKEEP_URL:-}" || -z "${KARAKEEP_API_KEY:-}" ]]; then
+    echo "Set KARAKEEP_URL and KARAKEEP_API_KEY first" >&2
+    return 1
+  fi
+
+  # Build the JSON body
+  local body
+  body=$(jq -n \
+    --arg type "link" \
+    --arg url "$url" \
+    --arg title "$title" \
+    '{
+      type: $type,
+      url: $url
+    }
+    + (if $title != "" then {title: $title} else {} end)')
+
+  # Send the request
+  local response http_code
+  response=$(curl -s -w '\n%{http_code}' \
+    -X POST "${KARAKEEP_URL%/}/api/v1/bookmarks" \
+    -H "Authorization: Bearer ${KARAKEEP_API_KEY}" \
+    -H "Content-Type: application/json" \
+    -d "$body")
+
+  http_code=$(echo "$response" | tail -n1)
+  response=$(echo "$response" | sed '$d')
+
+  case "$http_code" in
+    201)
+      echo "✅ Bookmark created: $(echo "$response" | jq -r .id)"
+      ;;
+    200)
+      echo "ℹ️  Bookmark already exists: $(echo "$response" | jq -r .id)"
+      ;;
+    *)
+      echo "❌ Error ($http_code): $response" >&2
+      return 1
+      ;;
+  esac
+
+  # Attach tags if provided (creates them if they don't exist)
+  if [[ -n "$tags" ]]; then
+    local bookmark_id
+    bookmark_id=$(echo "$response" | jq -r .id)
+    local tag_payload
+    tag_payload=$(jq -n --arg tags "$tags" \
+      '{tags: ($tags | split(",") | map({tagName: (. | lstrip | rstrip)}))}')
+
+    curl -s -X POST \
+      "${KARAKEEP_URL%/}/api/v1/bookmarks/${bookmark_id}/tags" \
+      -H "Authorization: Bearer ${KARAKEEP_API_KEY}" \
+      -H "Content-Type: application/json" \
+      -d "$tag_payload" > /dev/null \
+      && echo "🏷️  Tags attached: $tags"
+  fi
+}
+
+karakeep_add "$1"
