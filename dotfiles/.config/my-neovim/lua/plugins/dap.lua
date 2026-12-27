@@ -55,6 +55,16 @@ return {
       -- launch configurations: debug package, debug test, attach to process.
       require("dap-go").setup()
 
+      -- Delve only accepts args as a list, but launch.json may give a string,
+      -- e.g. "args": "${input:cmdArgs}" to prompt for them. Split it like a
+      -- shell would, honoring quotes.
+      dap.listeners.on_config["split_go_args"] = function(config)
+        if config.type == "go" and type(config.args) == "string" then
+          return vim.tbl_extend("force", config, { args = require("dap.utils").splitstr(config.args) })
+        end
+        return config
+      end
+
       dapui.setup()
       require("nvim-dap-virtual-text").setup({})
 
