@@ -46,12 +46,7 @@ This repo is configured for [OpenCode](https://opencode.ai), an open-source AI c
 
 - **Model**: `local-mlx/qwen-4` as the default, pointing to a self-hosted MLX endpoint at `https://mlx.snork.co/v1`. Also available: `qwen-3-8-q4km`, `deepseek-4-1-flash`, `glm-5-3-flash` (MLX), and `qwen-3-8`, `qwen-3-5` (Ollama). Variants are selected with `#`: `#think` turns reasoning on, and `#precise` lowers the temperature.
 - **Warming & caching**: Model outputs are cached with per-model TTLs to reduce latency and cost.
-- **Skills** under `dotfiles/.config/opencode/skills/`:
-  - `git-branch` — create a new branch with conventional naming (`<type>(<scope>)/<description>`)
-  - `git-commit` — create a conventional commit from staged changes
-  - `git-tag` — bump the semantic version and tag a release (`major`, `minor`, or `patch`)
-  - `gh-pr-open` — open a GitHub pull request using the `gh` CLI
-  - `gh-pr-merge` — approve and merge an existing PR (squash/rebase/merge)
+- **Skills**: shared with Claude Code, see [Workflow Skills](#workflow-skills).
 - **Agent**: `github-workflow` — a subagent that orchestrates the full GitHub lifecycle (branch → commit → push → PR → merge → tag) and shows repo status with suggested next steps.
 
 Configuration lives in:
@@ -59,6 +54,25 @@ Configuration lives in:
 - `dotfiles/.config/opencode/cli.json` (UI theme/animation)
 - `dotfiles/.config/opencode/agents/github-workflow.md` (GitHub workflow agent)
 - `dotfiles/.claude/settings.json` (session overrides like fullscreen dark theme)
+
+### Workflow Skills
+
+One set of skills in `dotfiles/.claude/skills/` covers the development workflow. Claude Code and opencode both read `~/.claude/skills`. `git-*` skills work on the local repo; `gh-*` skills work on GitHub. Run one as `/git-commit` in Claude Code or `@git-commit` in opencode.
+
+| Skill | Purpose | Asks first |
+|---|---|---|
+| `git-status` | Show branch, PR and check state, and suggest the next step | – |
+| `git-branch` | Create a `<type>/<description>` branch from the updated default branch | no |
+| `git-commit` | Create a Conventional Commit, optionally closing an issue | no |
+| `git-sync` | Update the default branch and clean up merged local branches | before deleting |
+| `git-tag` | Create the next `major`, `minor` or `patch` version tag | before pushing |
+| `gh-issue-open` | Open a structured issue | no |
+| `gh-pr-open` | Push the branch and open a PR | no |
+| `gh-pr-update` | Push new commits and refresh the PR title and description | no |
+| `gh-pr-merge` | Check, merge and clean up an open PR (squash by default) | yes |
+| `gh-pr-close` | Close a PR without merging | yes |
+
+`gh-pr-merge`, `gh-pr-close` and `git-tag` only run when you invoke them yourself.
 
 ### AI Secrets (`gen-ai-env`)
 

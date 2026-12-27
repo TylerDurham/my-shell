@@ -109,6 +109,18 @@ msg=$(some-child-script "$@" 2>&1)
 
 Scripts use `sys-get-os` to branch on platform (`arch`, `ubuntu`, `macos`, `fedora`, etc.). Cross-platform installs go through `sys-pkg-install` / `sys-pkg-check` / `sys-pkg-uninstall` rather than calling `apt`, `pacman`, or `brew` directly.
 
+## Workflow Skills
+
+The dev workflow skills live only in `dotfiles/.claude/skills/`; opencode reads `~/.claude/skills` too, so do not add copies under `.config/opencode/`. When adding or editing one:
+
+- Name it `git-<verb>` (local git) or `gh-<object>-<verb>` (GitHub). Frontmatter `name` must equal the directory name.
+- Keep it portable: list commands to run as steps rather than using `` !`cmd` `` injection.
+- Look up the default branch; never hardcode `master` or `main`.
+- Act without asking, except before merging, closing, pushing a tag or deleting a branch. Skills whose main action is one of the first three also set `disable-model-invocation: true`.
+- Never force-push, skip hooks, or run `git push --tags`.
+- End with a one-line report that names the next skill.
+- Update the table in `README.md` and `dotfiles/.config/opencode/agents/github-workflow.md`.
+
 ## Tmux
 
 Reload config: `prefix + r` (displays a status message on success).

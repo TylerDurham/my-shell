@@ -1,85 +1,58 @@
 ---
-description: Open a PR from the current branch using recent commits, then merge it
+name: gh-pr-merge
+description: Merge an existing open pull request after checking that it is ready, then update the local default branch. Use when the user asks to merge a PR.
+argument-hint: "[number] [--squash|--merge|--rebase] [--keep-branch]"
 disable-model-invocation: true
-argument-hint: "[--base <branch>] [--draft]"
-allowed-tools: Bash(git log:*), Bash(git branch:*), Bash(git status:*), Bash(git diff:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr merge:*), Bash(gh pr view:*), Bash(gh repo view:*), Bash(grep:*), Bash(sed:*), Bash(tr:*)
+allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git branch:*), Bash(git switch:*), Bash(git merge --ff-only:*), Bash(gh repo view:*), Bash(gh pr view:*), Bash(gh pr merge:*)
 ---
 
-## Arguments
+Merge an open PR. Ask once before merging.
 
-Parse `$ARGUMENTS`:
-- `--base <branch>` — target branch to merge into (default: `master`, fallback to `main` if master doesn't exist)
-- `--draft` — create the PR as a draft (do not merge when draft)
+Arguments: $ARGUMENTS
 
-## Context
-
-- Repo: !`gh repo view --json nameWithOwner -q .nameWithOwner`
-- Current branch: !`git branch --show-current`
-- Base branch candidates: !`git branch -r | grep -E 'origin/(master|main)' | sed 's|origin/||' | tr -d ' '`
-- Commits ahead of master: !`git log origin/master..HEAD --oneline 2>/dev/null || git log origin/main..HEAD --oneline 2>/dev/null`
-- Full commit details: !`git log origin/master..HEAD --format="subject: %s%nbody: %b%n---" 2>/dev/null || git log origin/main..HEAD --format="subject: %s%nbody: %b%n---" 2>/dev/null`
-- Diff stat: !`git diff origin/master...HEAD --stat 2>/dev/null || git diff origin/main...HEAD --stat 2>/dev/null`
+- `number` picks the PR. The default is the current branch's PR.
+- `--squash` (default), `--merge` or `--rebase` picks the method.
+- `--keep-branch` keeps the branch. By default it is deleted after the merge.
 
 ## Steps
 
-### 1 — Guard rails
+1. Read the PR and the local state:
 
-- If the current branch is `master` or `main`, print an error and stop.
-- If there are no commits ahead of the base branch, print an error and stop.
-- Determine the base branch: use the `--base` argument if provided; otherwise prefer `master` if it exists on the remote, else `main`.
+   ```bash
+   gh pr view [number] --json number,title,state,isDraft,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,baseRefName,headRefName,headRefOid,url
+   git fetch origin
+   git status --short --branch
+   ```
 
-### 2 — Draft title and body from commit history
+   If `mergeable` is `UNKNOWN`, wait a few seconds and read it again.
 
-**Title**: Derive from the commits ahead of base:
-- If there is a single commit, use its subject line verbatim (already conventional-commit formatted).
-- If there are multiple commits, write a conventional-commit summary that captures the dominant type and scope across them (e.g. `refactor(tmux): ...`). ≤72 chars, imperative mood, no trailing period.
+2. Stop and explain if any of these is true. Do not work around them, and never use `--admin`.
 
-**Body** — structured markdown:
+   - There is no PR (suggest `gh-pr-open`), or it is already merged or closed.
+   - It is a draft.
+   - `mergeable` is `CONFLICTING`.
+   - `reviewDecision` is `CHANGES_REQUESTED` or `REVIEW_REQUIRED`.
+   - A check has failed.
+   - The PR's branch is the current one and has unpushed commits (suggest `gh-pr-update`).
 
-```
-## Summary
+   Do not approve the PR; GitHub does not allow approving your own.
 
-<2-4 bullet points drawn from the commit subjects/bodies — what changed and why>
+3. Decide whether to delete the branch. Always keep the repo's default branch, `dev`, `develop`, `next` and `staging`.
 
-## Changes
+4. Show one short summary: PR number and title, base branch, method, whether the branch will be deleted, and any checks still pending or uncommitted local changes. Ask the user to confirm, and wait for the answer.
 
-<bullet list of notable files/areas touched, derived from the diff stat>
+5. Merge exactly the commit that was checked:
 
-## Test plan
+   Escape any single quote in the title as `'\''`.
 
-- [ ] Reload config and verify no errors
-- [ ] <one or two scenario-specific checks inferred from the scope of changes>
-```
+   ```bash
+   gh pr merge <number> --squash --match-head-commit <headRefOid> --subject '<title> (#<number>)' [--delete-branch]
+   ```
 
-### 3 — Create the PR
+   For `--merge` or `--rebase`, use that flag and leave out `--subject`.
 
-Push the branch first if it has no upstream:
+6. Read `gh pr view <number> --json state,mergeCommit`. If the state is not `MERGED`, for example because a merge queue is in use, say so and stop.
 
-```bash
-git push -u origin HEAD
-```
+7. If the PR's branch was the current one, end up on an updated base branch: `git switch <base>` if not already there, then `git fetch origin` and `git merge --ff-only origin/<base>`. If git refuses, report it and leave things as they are.
 
-Then create the PR:
-
-```bash
-gh pr create \
-  --base <base-branch> \
-  --title "<title>" \
-  --body "$(cat <<'EOF'
-<body>
-EOF
-)" [--draft if --draft flag was passed]
-```
-
-Print the PR URL on its own line.
-
-### 4 — Merge the PR (skip if `--draft`)
-
-Wait briefly, then merge with squash and delete the remote branch:
-
-```bash
-gh pr merge --squash --delete-branch --auto
-```
-
-After merge, print: `Merged and branch deleted.`
-Then remind the user to `git checkout master && git pull` locally.
+8. Report the merge commit, the URL, and the current branch. Next step: `git-sync` to tidy up, or `git-tag` to release.
