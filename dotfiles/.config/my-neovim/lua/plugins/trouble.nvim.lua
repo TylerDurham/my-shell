@@ -15,7 +15,7 @@ return {
     },
     {
       "<leader>cs",
-      "<cmd>Trouble symbols toggle focus=false win.position=bottom<cr>",
+      "<cmd>Trouble symbols toggle focus=true win.position=bottom<cr>",
       desc = "Symbols Toggle (Trouble)",
     },
     {
