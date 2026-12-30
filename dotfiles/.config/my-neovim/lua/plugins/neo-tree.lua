@@ -39,6 +39,10 @@ return {
                   hide_by_name = {
                     ".git",
                     "node_modules",
+                  },
+                  -- hide_by_name is an exact match; globs go here instead
+                  hide_by_pattern = {
+                    "*.templ.go",
                   }
               }
           }
