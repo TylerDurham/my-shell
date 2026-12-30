@@ -15,8 +15,13 @@ return {
     },
     {
       "<leader>cs",
-      "<cmd>Trouble symbols toggle focus=false<cr>",
-      desc = "Symbols (Trouble)",
+      "<cmd>Trouble symbols toggle focus=false win.position=bottom<cr>",
+      desc = "Symbols Toggle (Trouble)",
+    },
+    {
+      "<leader>cf",
+      "<cmd>Trouble symbols focus=true win.position=bottom<cr>",
+      desc = "Symbols Focus (Trouble)",
     },
     {
       "<leader>cl",
