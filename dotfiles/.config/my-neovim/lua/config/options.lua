@@ -37,7 +37,7 @@ opt.swapfile = false
 
 vim.api.nvim_create_user_command("LspRestart", function()
   for _, c in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
-    c.stop()
+    c:stop()
   end
   vim.cmd("edit")
 end, {})
